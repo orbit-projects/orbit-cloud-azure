@@ -10,8 +10,10 @@ this alpha adapter.
 
 ## Install
 
+From the Orbit workspace root, install the capability and Azure adapter:
+
 ```bash
-python -m pip install orbit-cloud orbit-cloud-azure
+python -m pip install -e ./orbit-cloud -e ./orbit-cloud-azure
 ```
 
 ## Use
