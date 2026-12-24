@@ -25,8 +25,9 @@ availability, or hosted CI.
 Before publishing a release, verify the exact source revision, SDK set, and built artifacts:
 
 - Require hosted Python 3.11–3.14 CI, dependency audit, and wheel/source builds on the candidate
-  commit. Inspect metadata and archive contents; fake-client local results do not establish hosted
-  CI or live Azure behavior.
+  commit. CI installs each archive into a separate temporary target without resolving dependencies
+  and verifies imports from both. Inspect metadata and archive contents; fake-client local results
+  do not establish hosted CI or live Azure behavior.
 - Check supported `azure-mgmt-resourcegraph` and `azure-identity` versions against the async query,
   continuation, timeout, and credential/client lifecycle APIs used by the adapter.
 - Preserve fake-backed coverage for subscription-scope validation, parameter-safe resource type and

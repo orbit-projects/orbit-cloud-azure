@@ -9,6 +9,9 @@ All notable changes to `orbit-cloud-azure` are recorded here. This project is in
 
 ## 0.1.0a1
 
+- Install the built wheel and source distribution into isolated targets and import the installed
+  package in CI.
+
 - Initial asynchronous, read-only adapter for the `orbit-cloud` inventory contract.
 - Added bounded requests, explicit client lifecycle, sanitized provider errors, and fake-client tests.
 - Documented the supported Python 3.11–3.14 range.
