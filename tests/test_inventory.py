@@ -189,6 +189,20 @@ async def test_inventory_builds_safe_query_and_returns_page() -> None:
 
 
 @pytest.mark.asyncio
+async def test_truncated_result_without_cursor_is_marked_partial() -> None:
+    client = FakeClient()
+    client.response.skip_token = None
+    credential = FakeCredential()
+    provider = make_provider(client, credential)
+
+    page = await provider.list_resources(CloudInventoryQuery(scope=SUBSCRIPTION))
+
+    assert page.partial is True
+    assert page.next_page_token is None
+    await provider.aclose()
+
+
+@pytest.mark.asyncio
 async def test_rejects_invalid_scope_without_network_call() -> None:
     client = FakeClient()
     credential = FakeCredential()
