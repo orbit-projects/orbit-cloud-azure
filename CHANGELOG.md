@@ -6,6 +6,7 @@ All notable changes to `orbit-cloud-azure` are recorded here. This project is in
 
 - Document local workspace installation because the Cloud capability and Azure adapter are not
   available on public PyPI.
+- Add regression coverage for truncated inventory without a continuation token.
 
 ## 0.1.0a1
 
