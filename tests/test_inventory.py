@@ -203,6 +203,19 @@ async def test_truncated_result_without_cursor_is_marked_partial() -> None:
 
 
 @pytest.mark.asyncio
+async def test_unknown_truncation_value_fails_closed() -> None:
+    client = FakeClient()
+    client.response.result_truncated = "unknown"
+    credential = FakeCredential()
+    provider = make_provider(client, credential)
+
+    with pytest.raises(CloudOperationError, match="invalid resource metadata"):
+        await provider.list_resources(CloudInventoryQuery(scope=SUBSCRIPTION))
+
+    await provider.aclose()
+
+
+@pytest.mark.asyncio
 async def test_rejects_invalid_scope_without_network_call() -> None:
     client = FakeClient()
     credential = FakeCredential()
