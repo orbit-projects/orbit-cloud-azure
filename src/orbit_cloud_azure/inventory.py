@@ -189,7 +189,13 @@ class AzureCloudInventory:
                 for row in rows
             )
             token = response.skip_token or None
-            truncated = str(response.result_truncated).lower() == "true"
+            truncated_value = response.result_truncated
+            if not isinstance(truncated_value, str) or truncated_value.lower() not in {
+                "true",
+                "false",
+            }:
+                raise ValueError("invalid truncation metadata")
+            truncated = truncated_value.lower() == "true"
             return CloudInventoryPage(
                 resources=resources,
                 next_page_token=token,
